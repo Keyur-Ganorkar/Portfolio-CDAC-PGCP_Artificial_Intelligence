@@ -156,6 +156,7 @@ const experience: TimelineItem[] = [
 type Credential = { title: string; issuer: string; period: string; icon: IconType };
 
 const credentials: Credential[] = [
+  { title: 'CompTIA Security+ (SY0-701)', issuer: 'Global certification · valid through Feb 2029', period: 'Feb 2026', icon: ShieldCheck },
   { title: 'Deloitte Australia Cyber Job Simulation', issuer: 'Forage · Certificate of completion', period: 'May 2025', icon: BadgeCheck },
   { title: 'Smart India Hackathon', issuer: 'College-level winner', period: 'Smart Irrigation System', icon: Award },
   { title: 'Government Design Patent 413505-001', issuer: 'Smart Irrigation System', period: 'Published', icon: BadgeCheck },
