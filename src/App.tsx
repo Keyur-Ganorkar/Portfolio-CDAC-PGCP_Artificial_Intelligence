@@ -3,6 +3,7 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Award,
+  BadgeCheck,
   BarChart3,
   BrainCircuit,
   BriefcaseBusiness,
@@ -152,6 +153,14 @@ const experience: TimelineItem[] = [
   },
 ];
 
+type Credential = { title: string; issuer: string; period: string; icon: IconType };
+
+const credentials: Credential[] = [
+  { title: 'Deloitte Australia Cyber Job Simulation', issuer: 'Forage · Certificate of completion', period: 'May 2025', icon: BadgeCheck },
+  { title: 'Smart India Hackathon', issuer: 'College-level winner', period: 'Smart Irrigation System', icon: Award },
+  { title: 'Government Design Patent 413505-001', issuer: 'Smart Irrigation System', period: 'Published', icon: BadgeCheck },
+];
+
 const navItems: string[] = ['About', 'Work', 'Skills', 'Journey', 'Contact'];
 
 function App() {
@@ -267,7 +276,18 @@ function App() {
             <div>
               <SectionHeading number="04" label="Journey" title="Learning in public, building in practice." />
               <p className="journey-intro">The next chapter is about turning a strong foundation into meaningful industry experience.</p>
-              <div className="journey-highlight"><Award size={18} /><span>Smart India Hackathon<br /><strong>College-level winner</strong></span></div>
+              <div className="credential-stack">
+                {credentials.map((credential: Credential) => {
+                  const CredentialIcon: IconType = credential.icon;
+                  return (
+                    <div key={credential.title} className="journey-highlight">
+                      <CredentialIcon size={18} />
+                      <span>{credential.title}<br /><strong>{credential.issuer}</strong></span>
+                      <em className="credential-period">{credential.period}</em>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
             <div className="timeline-stack">
               <div className="timeline-label">Education</div>

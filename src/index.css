@@ -149,9 +149,12 @@ h1 em, h2 em { color: var(--accent); font-family: var(--serif); font-weight: 600
 .journey-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(60px, 12vw, 180px); }
 .journey-grid .section-heading { margin-bottom: 25px; }
 .journey-intro { max-width: 330px; color: var(--muted); font-size: 14px; line-height: 1.8; }
-.journey-highlight { display: inline-flex; align-items: center; gap: 12px; margin-top: 46px; padding: 14px 16px; border: 1px solid rgba(212, 240, 95, 0.26); color: var(--muted); font: 500 10px var(--mono); line-height: 1.6; }
-.journey-highlight svg { color: var(--accent); }
+.credential-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 38px; }
+.journey-highlight { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid rgba(212, 240, 95, 0.26); color: var(--muted); font: 500 10px var(--mono); line-height: 1.6; transition: transform 180ms ease, border-color 180ms ease; }
+.journey-highlight:hover { transform: translateY(-2px); border-color: var(--accent); }
+.journey-highlight svg { color: var(--accent); flex-shrink: 0; }
 .journey-highlight strong { color: var(--ink); font-weight: 500; }
+.credential-period { margin-left: auto; color: var(--accent-2); font-style: normal; white-space: nowrap; }
 .timeline-stack { padding-top: 4px; }
 .timeline-label { margin-bottom: 16px; color: var(--accent); font: 500 10px var(--mono); text-transform: uppercase; letter-spacing: 0.1em; }
 .experience-label { margin-top: 46px; }
@@ -222,7 +225,7 @@ h1 em, h2 em { color: var(--accent); font-family: var(--serif); font-weight: 600
   .projects-grid, .skills-grid { grid-template-columns: 1fr; }
   .project-card { min-height: 330px; }
   .journey-section { width: 100%; padding-left: 18px; padding-right: 18px; }
-  .journey-highlight { margin-top: 25px; }
+  .credential-stack { margin-top: 25px; }
   .contact-panel { padding: 30px 24px; }
   .site-footer { flex-direction: column; align-items: flex-start; gap: 13px; }
 }
@@ -236,6 +239,8 @@ h1 em, h2 em { color: var(--accent); font-family: var(--serif); font-weight: 600
   .hero-note { right: -2px; font-size: 9px; }
   .project-card, .skill-card, .principles-card { padding: 22px; }
   .timeline-top { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .journey-highlight { align-items: flex-start; }
+  .credential-period { margin-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
